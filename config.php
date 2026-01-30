@@ -21,11 +21,13 @@ try {
     $dsn_sys = "mysql:host=" . ($_ENV['DB_SYS_HOST'] ?? 'localhost') . ";dbname=" . ($_ENV['DB_SYS_NAME'] ?? '') . ";charset=utf8";
     $conn_sys = new PDO($dsn_sys, $_ENV['DB_SYS_USER'] ?? 'root', $_ENV['DB_SYS_PASS'] ?? '');
     $conn_sys->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    $conn_sys->exec("set names utf8");
 
     // ฐานข้อมูลดิบ (แก้ไขจุดขึ้นบรรทัดใหม่)
     $dsn_data = "mysql:host=" . ($_ENV['DB_DATA_HOST'] ?? 'localhost') . ";dbname=" . ($_ENV['DB_DATA_NAME'] ?? '') . ";charset=utf8";
     $conn_data = new PDO($dsn_data, $_ENV['DB_DATA_USER'] ?? 'root', $_ENV['DB_DATA_PASS'] ?? '');
     $conn_data->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    $conn_data->exec("set names utf8");
 
 } catch (PDOException $e) {
     // แสดงข้อความ Error แบบที่ไม่อันตราย (ไม่หลุดรหัสผ่าน)

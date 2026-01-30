@@ -28,8 +28,8 @@
         border-radius: 5px;
         font-weight: 700;
         display: inline-block;
-        min-width: 85px;
-        text-align: right; /* ตัวเลขในบล็อกชิดขวา */
+        min-width: 55px;
+        text-align: center; /* ตัวเลขในบล็อกชิดขวา */
     }
 
     .table tbody tr:hover { background-color: #f1f4ff; transition: 0.2s; }
@@ -48,35 +48,32 @@
                         <th class="text-end pe-4" style="width: 130px;">ร้อยละ</th>
                     </tr>
                 </thead>
-                <tbody>
+                <tbody class="num-font">
                     <?php
-                    // 1. ดึงข้อมูลจากฐานที่ 1 อย่างเดียว (is_active = 1)
-                    // เราจะใช้ last_result ที่เรา "พัก" ข้อมูลไว้มาแสดงแทนการคำนวณใหม่
                     $stmt = $conn_sys->query("SELECT * FROM kpi_settings WHERE is_active = 1 ORDER BY kpi_code ASC");
                     
                     while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-                        
-                        // 2. ดึงค่าจากคอลัมน์ที่เราทำ Cache ไว้ (ไม่ต้องวิ่งไปฐานที่ 2 แล้ว)
                         $actual_value = (float)($row['last_result'] ?? 0);
                         $target = (float)$row['target_value'];
-                        
-                        // 3. คำนวณร้อยละ
                         $percentage = ($target > 0) ? ($actual_value / $target) * 100 : 0;
-                        
-                        // 4. เลือกสีตามเกณฑ์
+
+                        // เลือกสีตามเกณฑ์
                         if ($percentage >= 100) { $bg = '#e8f5e9'; $txt = '#2e7d32'; }
                         elseif ($percentage >= 80) { $bg = '#fffde7'; $txt = '#f57f17'; }
                         else { $bg = '#ffebee'; $txt = '#c62828'; }
                     ?>
                         <tr class="align-middle">
-                            <td class="ps-4 num-font fw-bold text-muted small"><?php echo $row['kpi_code']; ?></td>
+                            <td class="ps-4 fw-bold text-muted small"><?php echo $row['kpi_code']; ?></td>
+                            
                             <td class="text-start fw-medium text-navy"><?php echo htmlspecialchars($row['kpi_name']); ?></td>
                             
-                            <td class="text-end num-font"><?php echo number_format($target, 2); ?></td>
-                            <td class="text-end num-font fw-bold"><?php echo number_format($actual_value, 2); ?></td>
+                            <td class="text-end"><?php echo number_format($target, 0); ?></td>
+                            
+                            <td class="text-end fw-bold"><?php echo number_format($actual_value, 0); ?></td>
+                            
                             <td class="text-end pe-4">
-                                <span class="pct-label num-font" style="background-color: <?php echo $bg; ?>; color: <?php echo $txt; ?>;">
-                                    <?php echo number_format($percentage, 2); ?>%
+                                <span class="pct-label" style="background-color: <?php echo $bg; ?>; color: <?php echo $txt; ?>;">
+                                    <?php echo number_format($percentage, 0); ?>%
                                 </span>
                             </td>
                         </tr>

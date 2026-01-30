@@ -4,19 +4,7 @@
         <span class="fs-4 fw-bold">BANNA KPI</span>
     </a>
     <hr>
-    <div class="px-3">
-    <form method="GET" action="">
-        <label class="small text-uppercase opacity-75 mb-2 d-block">ช่วงเวลาประมวลผล</label>
-        <input type="date" name="start_date" class="form-control form-control-sm mb-2 bg-light" 
-                value="<?php echo $_GET['start_date'] ?? '2025-10-01'; ?>">
-        <input type="date" name="end_date" class="form-control form-control-sm mb-2 bg-light" 
-                value="<?php echo $_GET['end_date'] ?? date('Y-m-d'); ?>">
-        <button type="submit" class="btn btn-primary btn-sm w-100">
-            <i class="fas fa-sync-alt me-1"></i> อัปเดตช่วงเวลา
-        </button>
-    </form>
-</br>
-</div>
+ 
     <ul class="nav nav-pills flex-column mb-auto">
         <li class="nav-item">
             <a href="index.php" class="nav-link text-white <?php echo basename($_SERVER['PHP_SELF']) == 'index.php' ? 'active' : ''; ?>">
@@ -26,6 +14,11 @@
         <li>
             <a href="manage_kpi.php" class="nav-link text-white <?php echo basename($_SERVER['PHP_SELF']) == 'manage_kpi.php' ? 'active' : ''; ?>">
                 <i class="fas fa-cog me-2"></i> ตั้งค่าตัวชี้วัด
+            </a>
+        </li>
+        <li>
+            <a href="filter_bar.php" class="nav-link text-white <?php echo basename($_SERVER['PHP_SELF']) == 'filter_bar.php' ? 'active' : ''; ?>">
+                <i class="fas fa-cog me-2"></i> ตั้งค่าระบบ
             </a>
         </li>
     </ul>

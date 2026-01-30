@@ -52,7 +52,7 @@ $ids = $stmt->fetchAll(PDO::FETCH_COLUMN);
         // เมื่อเสร็จแล้ว
         document.getElementById('statusText').innerText = 'ประมวลผลเสร็จสมบูรณ์! กำลังพากลับหน้าหลัก...';
         setTimeout(() => {
-            window.location.href = 'index.php?sync_done=1';
+            window.location.href = 'filter_bar.php?sync_done=1';
         }, 1500);
     }
 

@@ -17,7 +17,7 @@
             <div class="d-flex justify-content-between align-items-center mb-4">
                 <div>
                     <h2 class="fw-bold text-dark mb-0">KPI Monitoring</h2>
-                    <p class="text-muted mb-0">ระบบติดตามตัวชี้วัดผลงานแบบ Real-time</p>
+                    <p class="text-muted mb-0">ระบบติดตามตัวชี้วัด</p>
                 </div>
                 <div class="text-end">
                     <button class="btn btn-outline-primary btn-sm" onclick="location.reload();">
@@ -25,11 +25,7 @@
                     </button>
                 </div>
             </div>
-                <div class="mb-3 text-end">
-                    <a href="sync_process.php" class="btn btn-navy btn-sm shadow-sm">
-                     <i class="fas fa-sync-alt me-1"></i> ประมวลผลข้อมูลใหม่
-                    </a>
-                </div>
+              
             <?php include 'kpi_table.php'; ?>
 
         </div>
