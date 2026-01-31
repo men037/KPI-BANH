@@ -1,5 +1,7 @@
 <?php 
 include 'config.php'; 
+include_once 'auth_check.php';  // เช็คว่า Login หรือยัง
+include_once 'admin_check.php'; // เช็คว่าเป็น Admin หรือไม่
 
 // --- ส่วนประมวลผล PHP (คงเดิม) ---
 $res_max = $conn_sys->query("SELECT MAX(id) as max_id FROM kpi_settings");
@@ -50,6 +52,7 @@ if(isset($_POST['edit_kpi'])) {
         .font-monospace { font-family: 'Courier New', monospace; font-size: 0.85rem; }
         .status-off { opacity: 0.5; background-color: #f1f1f1; filter: grayscale(1); }
     </style>
+    <?php include_once 'common_css.php'; ?>
 </head>
 <body>
 
@@ -58,8 +61,8 @@ if(isset($_POST['edit_kpi'])) {
 
     <div class="container-fluid p-4">
         <div class="d-flex justify-content-between align-items-center mb-4">
-            <h2 class="text-navy fw-bold mb-0"><i class="fas fa-tools me-2"></i> ตั้งค่าตัวชี้วัด</h2>
-            <div class="text-muted small">ระบบจัดการหลังบ้าน</div>
+            <h2 class="text-navy fw-bold mb-0"><i class="fas fa-tasks me-2"></i> ตั้งค่าตัวชี้วัด</h2>
+            <div class="text-muted small">#</div>
         </div>
 
         <div class="card shadow-sm mb-4 border-0">
@@ -77,13 +80,14 @@ if(isset($_POST['edit_kpi'])) {
                             <label class="form-label fw-bold">ชื่อตัวชี้วัด</label>
                             <input type="text" name="name" class="form-control shadow-sm" placeholder="ระบุชื่อภาษาไทยที่ชัดเจน" required>
                         </div>
-                        <div class="col-md-3 mb-3">
+                        <div class="col-md-3 mb-2">
                             <label class="form-label fw-bold">เป้าหมาย (Target)</label>
                             <input type="number" step="0.01" name="target" class="form-control shadow-sm" required>
                         </div>
                         <div class="col-12 mb-3">
                             <label class="form-label fw-bold text-navy">SQL Query</label>
                             <textarea name="query" class="form-control font-monospace shadow-sm" rows="3" placeholder="SELECT COUNT(*) as result FROM ..." required></textarea>
+                            <div class="form-text mt-2">ใช้<code> result </code> แทนผลลัพธ์ ใช้ <code>:start_date</code> และ <code>:end_date</code> แทนช่วงวันที่</div>
                         </div>
                     </div>
                     <button type="submit" name="add_kpi" class="btn btn-navy px-4 shadow-sm">
